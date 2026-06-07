@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umsatzsteuer – Fakten & Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2EC;
+  --card: #FFFDF8;
+  --ink: #1A1A1A;
+  --muted: #6B6460;
+  --border: #DDD8D0;
+  --blue-bg: #E6F1FB;
+  --blue-border: #378ADD;
+  --blue-text: #0C447C;
+  --green-bg: #EAF3DE;
+  --green-border: #639922;
+  --green-text: #27500A;
+  --red-bg: #FCEBEB;
+  --red-border: #A32D2D;
+  --red-text: #501313;
+  --amber-border: #BA7517;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+/* HEADER */
+.page-header { margin-bottom: 2.5rem; }
+.page-kicker {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+/* SECTION LABELS */
+.sec-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* CARD GRID */
+.card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 480px) { .card-row { grid-template-columns: 1fr; } }
+
+.fact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.fact-card.full { grid-column: 1 / -1; }
+
+.fc-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.fc-value {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.fc-value strong { font-weight: 500; }
+.fc-value .sub {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* FORMULA BLOCKS */
+.formula-block {
+  border-left: 3px solid var(--border);
+  border-radius: 0 6px 6px 0;
+  padding: 13px 18px;
+  margin-bottom: 10px;
+  background: var(--card);
+}
+.formula-block.amber { border-left-color: var(--amber-border); }
+
+.f-title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.f-note {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.f-note strong { font-weight: 500; color: var(--ink); }
+
+/* DIVIDER */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* TABLE */
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.rate-table th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 14px 8px;
+  text-align: left;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.rate-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.rate-table tr:last-child td { border-bottom: none; }
+.rate-table td:first-child { font-weight: 500; width: 38%; }
+.rate-table td:last-child { color: var(--muted); }
+
+/* QUIZ */
+.quiz-q { margin-bottom: 1.8rem; }
+.q-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+.opts { display: flex; flex-direction: column; gap: 8px; }
+
+.opt-btn {
+  text-align: left;
+  padding: 11px 15px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  transition: background 0.12s, border-color 0.12s;
+  width: 100%;
+}
+.opt-btn:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: #BBB5AE;
+}
+.opt-btn.selected {
+  background: var(--blue-bg);
+  border-color: var(--blue-border);
+  color: var(--blue-text);
+}
+.opt-btn.correct {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green-text);
+}
+.opt-btn.wrong {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red-text);
+}
+.opt-btn.reveal {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green-text);
+}
+
+.q-fb {
+  display: none;
+  font-size: 14px;
+  margin-top: 9px;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.q-fb.ok  { background: var(--green-bg); color: var(--green-text); }
+.q-fb.err { background: var(--red-bg);   color: var(--red-text);   }
+
+/* SCORE */
+.score-strip {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+.score-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.score-msg {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* BUTTONS */
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.8rem; }
+button.primary, button.secondary {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: background 0.12s;
+}
+button.primary  { background: var(--ink); color: #fff; border-color: var(--ink); }
+button.primary:hover  { background: #333; }
+button.secondary { background: var(--card); color: var(--ink); }
+button.secondary:hover { background: var(--bg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="page-kicker">BWL · Rechnungswesen · Klasse 11 · Berufskolleg NRW</div>
+    <h1 class="page-title">Umsatzsteuer –<br>Fakten &amp; Quiz</h1>
+  </div>
+
+  <!-- FAKTEN -->
+  <p class="sec-label">Fakten</p>
+
+  <div class="card-row">
+    <div class="fact-card">
+      <div class="fc-label">Umsatzsteuer</div>
+      <div class="fc-value">
+        Entsteht beim <strong>Verkauf</strong>
+        <span class="sub">Verbindlichkeit gegenüber dem Finanzamt → Haben-Buchung</span>
+      </div>
+    </div>
+    <div class="fact-card">
+      <div class="fc-label">Vorsteuer</div>
+      <div class="fc-value">
+        Entsteht beim <strong>Einkauf</strong>
+        <span class="sub">Forderung gegenüber dem Finanzamt → Soll-Buchung</span>
+      </div>
+    </div>
+    <div class="fact-card full">
+      <div class="fc-label">Wirtschaftlicher Träger</div>
+      <div class="fc-value">
+        Nur der <strong>Endverbraucher</strong> trägt die Steuer tatsächlich.
+        Unternehmen werden durch die Vorsteuer entlastet – die Umsatzsteuer belastet sie nicht.
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="formula-block">
+    <div class="f-title">Zahllast = Umsatzsteuer &minus; Vorsteuer</div>
+    <div class="f-note">Positiv → Zahlung ans Finanzamt &nbsp;|&nbsp; Negativ → Erstattung (Vorsteuerüberhang)</div>
+  </div>
+
+  <div class="formula-block">
+    <div class="f-title">Fälligkeit: 10. des Folgemonats</div>
+    <div class="f-note">Beispiel: Die Zahllast für Oktober ist bis zum <strong>10. November</strong> zu überweisen.</div>
+  </div>
+
+  <div class="formula-block amber">
+    <div class="f-title">Dezember-Zahllast: passivieren!</div>
+    <div class="f-note">
+      Die Dezember-Zahllast ist zum 31.12. noch nicht bezahlt. Sie muss daher in der
+      <strong>Schlussbilanz auf der Passivseite passiviert</strong> werden –
+      als kurzfristige Verbindlichkeit gegenüber dem Finanzamt.
+      Fällig bis <strong>10. Januar</strong> des Folgejahres.
+    </div>
+  </div>
+
+  <hr>
+
+  <p class="sec-label">Steuersätze</p>
+
+  <table class="rate-table">
+    <thead>
+      <tr><th>Satz</th><th>Beispiele</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>19 % – Regelsteuersatz</td>
+        <td>Maschinen, Elektronik, Werbeleistungen, Handwerk, Bürobedarf, Industriegüter</td>
+      </tr>
+      <tr>
+        <td>7 % – ermäßigt</td>
+        <td>Lebensmittel (keine Getränke), Bücher, Zeitungen, Blumen, ÖPNV, Hotelübernachtungen</td>
+      </tr>
+      <tr>
+        <td>nicht steuerbar</td>
+        <td>Lohn- &amp; Gehaltszahlungen – kein USt.-Konto, keine Vorsteuer</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- QUIZ -->
+  <p class="sec-label">Quiz</p>
+  <div id="quiz"></div>
+
+  <div class="score-strip" id="scoreStrip">
+    <div class="score-num" id="scoreTxt"></div>
+    <div class="score-msg" id="scoreMsg"></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+const Qs = [
+  {
+    q: "Ein Unternehmen kauft Rohstoffe auf Rechnung (netto 3.000 €, 19 % USt.). Wie und wo wird die Steuer gebucht?",
+    opts: [
+      "Umsatzsteuer im Haben – Verbindlichkeit gegenüber dem Finanzamt",
+      "Vorsteuer im Soll – Forderung gegenüber dem Finanzamt",
+      "Vorsteuer im Haben – gemeinsam mit den Verbindlichkeiten",
+      "Keine Steuerbuchung, da es ein interner Vorgang ist"
+    ],
+    correct: 1,
+    fb: "Beim Einkauf entsteht Vorsteuer. Sie ist eine Forderung gegenüber dem Finanzamt → Sollseite des Vorsteuer-Kontos."
+  },
+  {
+    q: "Warum belastet die Umsatzsteuer das Unternehmen wirtschaftlich nicht?",
+    opts: [
+      "Weil Unternehmen grundsätzlich von der Steuer befreit sind",
+      "Weil die gezahlte Vorsteuer mit der eingenommenen Umsatzsteuer verrechnet wird",
+      "Weil die Steuer nur auf Luxusgüter erhoben wird",
+      "Weil Unternehmen die Steuer direkt ans Finanzamt abführen, ohne sie einzunehmen"
+    ],
+    correct: 1,
+    fb: "Die Vorsteuer aus Einkäufen wird mit der Umsatzsteuer aus Verkäufen verrechnet – das Unternehmen ist nur Durchlaufstation."
+  },
+  {
+    q: "USt. im November: 7.400 € – Vorsteuer: 5.900 €. Wie hoch ist die Zahllast, und bis wann ist sie fällig?",
+    opts: [
+      "Zahllast 1.500 €, fällig bis 30. November",
+      "Zahllast 1.500 €, fällig bis 10. Dezember",
+      "Vorsteuerüberhang 1.500 €, das Finanzamt erstattet",
+      "Zahllast 13.300 €, fällig bis 31. Dezember"
+    ],
+    correct: 1,
+    fb: "Zahllast = 7.400 − 5.900 = 1.500 €. Fällig am 10. des Folgemonats, also 10. Dezember."
+  },
+  {
+    q: "Was bedeutet es, die Dezember-Zahllast zu passivieren?",
+    opts: [
+      "Die Zahllast wird sofort im Dezember überwiesen und ausgebucht",
+      "Sie wird als Forderung auf der Aktivseite der Schlussbilanz eingetragen",
+      "Sie wird als Verbindlichkeit auf der Passivseite der Schlussbilanz ausgewiesen, da die Zahlung erst im Januar erfolgt",
+      "Sie wird im nächsten Geschäftsjahr neu berechnet und verfällt nicht"
+    ],
+    correct: 2,
+    fb: "Passivieren = als Verbindlichkeit auf der Passivseite der Schlussbilanz ausweisen. Die Zahllast ist zum 31.12. noch offen und wird erst am 10. Januar bezahlt."
+  },
+  {
+    q: "Welche dieser Leistungen unterliegt dem Regelsteuersatz von 19 %?",
+    opts: [
+      "Kauf einer Tageszeitung",
+      "Übernachtung im Hotel",
+      "Reparatur einer Produktionsmaschine",
+      "Kauf von Schnittblumen"
+    ],
+    correct: 2,
+    fb: "Reparaturleistungen unterliegen dem Regelsteuersatz von 19 %. Zeitungen, Hotelübernachtungen und Blumen: 7 %."
+  }
+];
+
+let answers = new Array(Qs.length).fill(null);
+let checked = false;
+
+function render() {
+  const c = document.getElementById('quiz');
+  c.innerHTML = '';
+
+  Qs.forEach((q, i) => {
+    const d = document.createElement('div');
+    d.className = 'quiz-q';
+
+    const p = document.createElement('p');
+    p.className = 'q-text';
+    p.textContent = (i + 1) + '. ' + q.q;
+    d.appendChild(p);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    q.opts.forEach((o, j) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = o;
+      if (checked) {
+        b.disabled = true;
+        if (j === q.correct) b.classList.add('reveal');
+        if (answers[i] === j && j !== q.correct) b.classList.add('wrong');
+      } else {
+        if (answers[i] === j) b.classList.add('selected');
+        b.onclick = () => { answers[i] = j; render(); };
+      }
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+
+    if (checked) {
+      const fb = document.createElement('div');
+      fb.className = 'q-fb ' + (answers[i] === q.correct ? 'ok' : 'err');
+      fb.style.display = 'block';
+      fb.textContent = (answers[i] === q.correct ? '✓ Richtig. ' : '✗ Falsch. ') + q.fb;
+      d.appendChild(fb);
+    }
+
+    c.appendChild(d);
+  });
+
+  const row = document.createElement('div');
+  row.className = 'btn-row';
+
+  if (!checked) {
+    const btn = document.createElement('button');
+    btn.className = 'primary';
+    btn.textContent = 'Auswerten';
+    btn.onclick = () => {
+      checked = true;
+      const score = answers.reduce((s, a, i) => s + (a === Qs[i].correct ? 1 : 0), 0);
+      render();
+      const strip = document.getElementById('scoreStrip');
+      strip.style.display = 'flex';
+      document.getElementById('scoreTxt').textContent = score + ' / ' + Qs.length;
+      const msgs = ['Nochmal durchlesen – du schaffst das!', 'Gute Basis, noch ein paar Lücken.', 'Solide – fast alles sitzt!', 'Sehr gut!', 'Perfekt – alles richtig!'];
+      document.getElementById('scoreMsg').textContent = msgs[score] || '';
+    };
+    row.appendChild(btn);
+  }
+
+  const reset = document.createElement('button');
+  reset.className = 'secondary';
+  reset.textContent = 'Neu starten';
+  reset.onclick = () => {
+    answers = new Array(Qs.length).fill(null);
+    checked = false;
+    document.getElementById('scoreStrip').style.display = 'none';
+    render();
+  };
+  row.appendChild(reset);
+  c.appendChild(row);
+}
+
+render();
+</script>
+</body>
+</html>
